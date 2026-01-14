@@ -1,0 +1,124 @@
+* {
+  font-family: JetBrainsMono Nerd Font, monospace;
+  font-size: 12px;
+}
+
+window#waybar {
+  background: rgba(10, 10, 10, 0.65);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Workspaces */
+#workspaces button {
+  padding: 0 8px;
+  margin: 3px 2px;
+  border-radius: 10px;
+}
+
+#workspaces button.active {
+  background: rgba(120, 180, 255, 0.25);
+}
+
+#workspaces button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Taskbar */
+#taskbar button {
+  padding: 0 10px;
+  margin: 3px 2px;
+  border-radius: 10px;
+}
+
+#taskbar button.active {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+#taskbar button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Common "pill" modules */
+#clock,
+#cpu,
+#memory,
+#tray,
+#custom-gpu,
+#network,
+#custom-spotify {
+  padding: 0 10px;
+  margin: 3px 2px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Active window pill */
+#window {
+  padding: 0 12px;
+  margin: 3px 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(120, 180, 255, 0.25);
+}
+
+#window.empty {
+  background: transparent;
+  border: none;
+}
+
+/* Tray spacing a bit nicer */
+#tray {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+/* ---- Audio: icon + slider (reveals on hover) ---- */
+#group-audio {
+  padding: 0 10px;
+  margin: 3px 2px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Keep the icon clean */
+#pulseaudio {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+}
+
+/* Hide slider by default */
+#pulseaudio-slider {
+  min-width: 0px;
+  margin-left: 0px;
+  opacity: 0;
+}
+
+/* Reveal slider on hover */
+#group-audio:hover #pulseaudio-slider {
+  min-width: 110px;
+  margin-left: 10px;
+  opacity: 1;
+}
+
+/* Slider theming */
+#pulseaudio-slider trough {
+  min-height: 8px;
+  min-width: 110px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+}
+
+#pulseaudio-slider highlight {
+  border-radius: 999px;
+  background: rgba(120, 180, 255, 0.35);
+}
+
+#pulseaudio-slider slider {
+  min-height: 14px;
+  min-width: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+  border: none;
+}

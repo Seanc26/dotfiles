@@ -1,0 +1,85 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "spacing": 8,
+
+  "modules-left": ["hyprland/workspaces", "wlr/taskbar"],
+  "modules-center": ["hyprland/window", "custom/spotify", "clock"],
+  "modules-right": ["group/audio", "cpu", "memory", "custom/gpu", "tray"],
+
+  "hyprland/window": {
+    "format": "󰖯  {}",
+    "max-length": 55,
+    "separate-outputs": true
+  },
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1",
+    "persistent-workspaces": {
+      "*": [1,2,3,4,5,6,7,8,9]
+    }
+  },
+
+  "wlr/taskbar": {
+    "icon-size": 16,
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "on-click-middle": "close"
+  },
+
+   "custom/spotify": {
+    "exec": "playerctl -p spotify status 2>/dev/null | awk '{print $1}' | grep -Eq 'Playing|Paused' && (playerctl -p spotify status 2>/dev/null | grep -qx Paused && icon='  ' || icon=''; playerctl -p spotify metadata --format '{{artist}} - {{title}}' 2>/dev/null | sed -e 's/&/&amp;/g' -e 's/</&lt;/g' -e 's/>/&gt;/g' | awk -v i=\"$icon\" '{print \"󰝚  \" $0 i}') || echo ''",
+    "interval": 1,
+    "on-click": "playerctl -p spotify play-pause",
+    "on-scroll-up": "playerctl -p spotify next",
+    "on-scroll-down": "playerctl -p spotify previous",
+    "return-type": "text"
+  },
+
+
+
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "tooltip-format": "{:%Y-%m-%d %H:%M:%S}"
+  },
+  "group/audio": {
+   "orientation": "horizontal",
+   "modules": ["pulseaudio", "pulseaudio/slider"]
+  },
+
+  "pulseaudio": {
+   "format": "  {volume}%",
+   "format-muted": "󰝟 muted",
+   "scroll-step": 5,
+   "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+
+  "pulseaudio/slider": {
+   "min": 0,
+   "max": 100,
+   "orientation": "horizontal"
+  },
+
+
+  "cpu": {
+    "format": "  {usage}%",
+    "tooltip": true
+  },
+
+  "memory": {
+    "format": "  {percentage}%",
+    "tooltip": true
+  },
+
+  "custom/gpu": {
+    "exec": "nvidia-smi --query-gpu=utilization.gpu,temperature.gpu --format=csv,noheader,nounits | awk -F', ' '{print \"  \"$1\"% \" $2\"°C\"}'",
+    "interval": 2
+  },
+
+  "tray": {
+    "spacing": 8
+  }
+}
